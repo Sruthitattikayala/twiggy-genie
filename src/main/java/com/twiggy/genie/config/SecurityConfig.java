@@ -1,3 +1,4 @@
+
 package com.twiggy.genie.config;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -28,14 +29,41 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/eval/token").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/hello", "/api/restaurants", "/api/restaurants/**", "/api/dishes/**").permitAll()
-                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/auth/register",
+                                "/api/auth/login",
+                                "/api/eval/token"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/hello",
+                                "/api/restaurants",
+                                "/api/restaurants/**",
+                                "/api/dishes/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
+
+                        // Allow public access to the health endpoint
+                        .requestMatchers("/actuator/health").permitAll()
+
+                        // Keep MCP and profile endpoints protected
                         .requestMatchers("/mcp", "/mcp/**").authenticated()
                         .requestMatchers("/api/profile", "/api/profile/**").authenticated()
+
+                        // All other endpoints require authentication
                         .anyRequest().authenticated()
                 )
-                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
+                .oauth2ResourceServer(oauth2 ->
+                        oauth2.jwt(Customizer.withDefaults())
+                );
 
         return http.build();
     }
@@ -45,18 +73,27 @@ public class SecurityConfig {
             @Value("${app.cors.allowed-origins:http://localhost:5173}") String allowedOrigins
     ) {
         CorsConfiguration config = new CorsConfiguration();
+
         List<String> origins = Arrays.stream(allowedOrigins.split(","))
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .toList();
+
         config.setAllowedOrigins(origins);
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "Mcp-Session-Id"));
+        config.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+        );
+        config.setAllowedHeaders(
+                List.of("Authorization", "Content-Type", "Accept", "Mcp-Session-Id")
+        );
         config.setExposedHeaders(List.of("Mcp-Session-Id"));
         config.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
         source.registerCorsConfiguration("/**", config);
+
         return source;
     }
-}
+}

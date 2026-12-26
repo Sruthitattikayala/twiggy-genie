@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette — Warm Orange, Cream & Dark Charcoal */
+  --color-orange-primary: #f26419;
+  --color-orange-hover: #d9520e;
+  --color-orange-soft: #fff0e6;
+  --color-amber-accent: #f6ae2d;
+  --color-amber-soft: #fef6e0;
+
+  --color-cream: #fff8f0;
+  --color-cream-dark: #f7ede1;
+  --color-surface: #ffffff;
+  --color-border-warm: #eadcce;
+
+  --color-charcoal: #1f2421;
+  --color-charcoal-light: #353b37;
+  --color-muted: #666c68;
+
+  /* Semantic Food-Safety Colors */
+  --color-sage: #2e7d32;
+  --color-sage-soft: #e8f5e9;
+  --color-crimson: #c62828;
+  --color-crimson-soft: #ffebee;
+  --color-info: #1565c0;
+  --color-info-soft: #e3f2fd;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-card: 1rem;
+  --shadow-card: 0 4px 20px -4px rgba(31, 36, 33, 0.08), 0 1px 3px rgba(31, 36, 33, 0.04);
+  --shadow-card-hover: 0 12px 30px -8px rgba(242, 100, 25, 0.16), 0 4px 8px rgba(31, 36, 33, 0.05);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-orange-primary);
+  }
+}
+
+.card-warm {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-warm);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-orange-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1.25rem;
+  transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-orange-hover);
+  box-shadow: 0 6px 16px -4px rgba(242, 100, 25, 0.38);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-border-warm);
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1.15rem;
+  transition: background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-cream-dark);
+  border-color: #d9c5b2;
+}
+
+.input-warm {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border-warm);
+  border-radius: 0.75rem;
+  padding: 0.68rem 0.9rem;
+  color: var(--color-charcoal);
+  font-size: 0.95rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-warm::placeholder {
+  color: #9b9f9c;
+}
+
+.input-warm:focus {
+  outline: none;
+  border-color: var(--color-orange-primary);
+  box-shadow: 0 0 0 3px rgba(242, 100, 25, 0.14);
+}
+
+/* ============================================================================
+   Playful, Lightweight Animations (Twiggy Genie Mascot & Celebrations)
+   ============================================================================ */
+
+@keyframes tg-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(1.5deg); }
+}
+
+@keyframes tg-float-alt {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-11px) rotate(-2deg); }
+}
+
+@keyframes tg-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes tg-cart-bounce {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.22) rotate(-8deg); }
+  55% { transform: scale(0.95) rotate(6deg); }
+  80% { transform: scale(1.08) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes tg-toast-in {
+  0% { opacity: 0; transform: translate(-50%, -18px) scale(0.94); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  86% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+}
+
+@keyframes tg-star-pop {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); }
+  25% { opacity: 1; transform: translate(var(--tx, 0px), var(--ty, -12px)) scale(1.15) rotate(35deg); }
+  100% { opacity: 0; transform: translate(calc(var(--tx, 0px) * 1.4), calc(var(--ty, -12px) + 34px)) scale(0.4) rotate(110deg); }
+}
+
+@keyframes tg-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) rotate(0deg) scale(0.9);
+  }
+  12% { opacity: 0.95; }
+  80% { opacity: 0.9; }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 28px), 260px, 0) rotate(var(--spin, 260deg)) scale(0.75);
+  }
+}
+
+@keyframes tg-firework-ray {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(0px) scale(0.5);
+  }
+  20% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(-56px) scale(1.1);
+  }
+}
+
+@keyframes tg-scooter-glide {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(4px) translateY(-2px); }
+}
+
+.animate-tg-float {
+  animation: tg-float 4.2s ease-in-out infinite;
+}
+
+.animate-tg-float-alt {
+  animation: tg-float-alt 4.9s ease-in-out infinite;
+}
+
+.animate-tg-twinkle {
+  animation: tg-twinkle 2.8s ease-in-out infinite;
+}
+
+.animate-tg-cart-bounce {
+  animation: tg-cart-bounce 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-tg-toast {
+  animation: tg-toast-in var(--toast-duration, 3200ms) ease both;
+}
+
+.animate-tg-star-pop {
+  animation: tg-star-pop 1200ms ease-out forwards;
+}
+
+.animate-tg-petal-fall {
+  animation: tg-petal-fall var(--fall-duration, 2800ms) ease-in var(--fall-delay, 0ms) forwards;
+}
+
+.animate-tg-firework-ray {
+  animation: tg-firework-ray 1200ms ease-out var(--fw-delay, 0ms) forwards;
+}
+
+.animate-tg-scooter {
+  animation: tg-scooter-glide 2.8s ease-in-out infinite;
+}
+
+.tg-celebration-top {
+  top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tg-float,
+  .animate-tg-float-alt,
+  .animate-tg-twinkle,
+  .animate-tg-cart-bounce,
+  .animate-tg-star-pop,
+  .animate-tg-petal-fall,
+  .animate-tg-firework-ray,
+  .animate-tg-scooter {
+    animation: none !important;
+  }
+
+  .animate-tg-toast {
+    animation-duration: 150ms !important;
+  }
+}
